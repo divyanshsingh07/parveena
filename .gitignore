@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+.taste-skill
+.DS_Store
+*.log
+supabase/.temp/
+supabase/.branches/
+
+!.env.example

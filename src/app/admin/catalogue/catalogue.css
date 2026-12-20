@@ -1,0 +1,182 @@
+.catalogue-admin {
+  --catalogue-frame: #f3f3ed;
+  --catalogue-line: #dedfd5;
+  --catalogue-muted: #5e6258;
+  min-height: 100vh;
+  background: var(--catalogue-frame);
+  padding: 0 clamp(12px, 3vw, 36px) 28px;
+  font-size: .9375rem;
+}
+
+.catalogue-nav, .catalogue-sheet { max-width: 1160px; margin-inline: auto; }
+.catalogue-nav, .catalogue-nav nav, .catalogue-brand, .catalogue-nav nav a, .catalogue-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.catalogue-nav { justify-content: space-between; min-height: 66px; flex-wrap: wrap; gap: 4px 20px; }
+.catalogue-nav nav { flex-wrap: wrap; gap: 4px 18px; }
+.catalogue-brand { min-height: 44px; color: var(--forest); font-weight: 700; }
+.catalogue-brand .brand-symbol { font-size: 33px; }
+.catalogue-nav nav a, .catalogue-nav button {
+  min-height: 44px;
+  color: var(--catalogue-muted);
+  font-weight: 700;
+  font-size: .875rem;
+  border-bottom: 2px solid transparent;
+}
+.catalogue-nav nav a[aria-current] { color: var(--forest); border-color: var(--forest); }
+.catalogue-nav nav a:hover, .catalogue-nav button:hover { color: var(--forest); text-decoration: underline; }
+.catalogue-nav button { cursor: pointer; }
+
+.catalogue-sheet {
+  background: var(--paper);
+  border: 1px solid var(--catalogue-line);
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 34px);
+}
+.catalogue-heading, .catalogue-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.catalogue-heading h1 { font-family: var(--font-display), serif; font-size: clamp(1.85rem, 4vw, 2.55rem); line-height: 1.15; }
+.catalogue-heading p, .catalogue-new > p { color: var(--catalogue-muted); margin-top: 8px; }
+.catalogue-list-heading h2 { font-size: 1.15rem; font-weight: 700; }
+.catalogue-list-heading > span { color: var(--catalogue-muted); }
+.catalogue-button {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #a4aa9f;
+  border-radius: 7px;
+  font-weight: 700;
+  color: var(--forest);
+  background: var(--paper);
+  cursor: pointer;
+}
+.catalogue-button:hover { background: #efefe8; }
+.catalogue-button-primary { background: var(--forest); color: #fff; border-color: var(--forest); }
+.catalogue-button-primary:hover { background: #285647; }
+.catalogue-button:disabled { opacity: .7; cursor: wait; }
+.catalogue-admin :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+.catalogue-totals {
+  margin: 26px 0 30px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--catalogue-line);
+  border-radius: 10px;
+}
+.catalogue-totals > div { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; }
+.catalogue-totals > div + div { border-left: 1px solid var(--catalogue-line); }
+.catalogue-totals dt { font-size: .8125rem; color: var(--catalogue-muted); }
+.catalogue-totals dd { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.catalogue-list-heading { margin-bottom: 10px; }
+.catalogue-book { border-top: 1px solid var(--catalogue-line); }
+.catalogue-book:last-child { border-bottom: 1px solid var(--catalogue-line); }
+.catalogue-book > summary {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) minmax(290px, .85fr) 20px;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 10px 8px;
+}
+.catalogue-book > summary, .catalogue-translation > summary { list-style: none; cursor: pointer; }
+.catalogue-book summary::-webkit-details-marker, .catalogue-translation summary::-webkit-details-marker { display: none; }
+.catalogue-book > summary:hover, .catalogue-book[open] > summary { background: #f5f5ef; }
+.catalogue-book-icon, .catalogue-chevron { color: var(--forest); }
+.catalogue-book[open] > summary .catalogue-chevron,
+.catalogue-translation[open] > summary svg { transform: rotate(180deg); }
+.catalogue-book-name { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.catalogue-book-name small, .catalogue-book-meta { font-size: .8125rem; color: var(--catalogue-muted); }
+.catalogue-book-meta { display: grid; grid-template-columns: .8fr 1fr 1fr; gap: 8px; text-align: right; }
+.catalogue-book-meta .catalogue-published { color: #235746; font-weight: 700; }
+.catalogue-book-meta .catalogue-missing { color: #825019; }
+.catalogue-book-body { padding: 18px 8px 24px; }
+.catalogue-edit-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.catalogue-new { margin-bottom: 26px; border: 1px solid var(--catalogue-line); border-radius: 10px; padding: 16px; }
+.catalogue-new > .catalogue-form { margin-top: 16px; }
+.catalogue-empty { border-top: 1px solid var(--catalogue-line); padding: 16px 0; color: var(--catalogue-muted); }
+
+.catalogue-form { display: grid; gap: 12px; min-width: 0; }
+.catalogue-form h3, .catalogue-pdf h3 { font-size: 1rem; font-weight: 700; }
+.catalogue-form label { font-weight: 700; font-size: .875rem; }
+.catalogue-form label:not(.catalogue-publish) { display: grid; gap: 5px; }
+.catalogue-form small { color: var(--catalogue-muted); font-weight: 400; }
+.catalogue-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.catalogue-form input:not([type="checkbox"]), .catalogue-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #a4aa9f;
+  background: var(--paper);
+  padding: 9px 10px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.catalogue-form textarea { resize: vertical; }
+.catalogue-form input[lang="hi"], .catalogue-form textarea[lang="hi"] { font-family: var(--font-hindi), sans-serif; }
+.catalogue-form input[type="file"] { padding: 5px; }
+.catalogue-form input::file-selector-button {
+  min-height: 40px;
+  border: 0;
+  margin-inline-end: 8px;
+  padding-inline: 10px;
+  background: #ebeee6;
+  color: var(--forest);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.catalogue-publish { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.catalogue-publish input { width: 18px; height: 18px; accent-color: var(--forest); }
+.catalogue-translation { border-block: 1px solid var(--catalogue-line); }
+.catalogue-translation summary { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; }
+.catalogue-translation summary svg { margin-left: auto; }
+.catalogue-translation[open] > :last-child { margin-block: 12px; }
+.catalogue-pdf {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  background: #f5f5ef;
+  border: 1px solid var(--catalogue-line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.catalogue-pdf h3 { display: flex; gap: 8px; align-items: center; color: var(--forest); }
+.catalogue-pdf p { color: var(--catalogue-muted); font-size: .875rem; }
+.catalogue-error, .catalogue-pdf .catalogue-error, .catalogue-success:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #7c291d;
+  background: #fae9e3;
+}
+.catalogue-success:not(:empty) { color: #235746; background: #e7f0e8; }
+.catalogue-success:empty { display: contents; }
+.catalogue-book-body > .catalogue-error, .catalogue-book-body > .catalogue-success,
+.catalogue-sheet > .catalogue-error { margin-bottom: 14px; }
+
+@media (max-width: 680px) {
+  .catalogue-admin { padding-inline: 0; }
+  .catalogue-nav { padding-inline: 16px; }
+  .catalogue-nav nav { gap: 4px 12px; }
+  .catalogue-sheet { border-radius: 0; border-inline: 0; }
+  .catalogue-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogue-totals > div:nth-child(3) { border-left: 0; }
+  .catalogue-totals > div:nth-child(n+3) { border-top: 1px solid var(--catalogue-line); }
+  .catalogue-book > summary { grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 6px 10px; }
+  .catalogue-book-meta { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: start; text-align: left; gap: 4px 10px; }
+  .catalogue-chevron { grid-column: 3; grid-row: 1 / span 2; }
+  .catalogue-edit-grid, .catalogue-fields { grid-template-columns: 1fr; }
+}
+.catalogue-pdf-removal { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalogue-pdf-removal p { flex-basis: 100%; }
